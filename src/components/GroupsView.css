@@ -1,0 +1,107 @@
+/* ============================================
+   GROUPS VIEW — SIDE BY SIDE LAYOUT
+   ============================================ */
+
+.groups-view {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+.groups-view__intro {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  animation: fadeInUp var(--transition-slow) 50ms both;
+}
+
+.groups-view__intro-text {
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.groups-view__intro-text strong {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.groups-view__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* --- Group Section: card left + matches right --- */
+.group-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+.group-section__left {
+  display: flex;
+}
+
+.group-section__left > * {
+  flex: 1;
+}
+
+.group-section__right {
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .group-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+/* --- Actions & Buttons --- */
+.groups-view__actions {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-2xl) 0;
+  animation: fadeInUp var(--transition-slow) 100ms both;
+}
+
+.btn-generate-bracket {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-bright) 100%);
+  color: #071428;
+  font-family: var(--font-family);
+  font-size: var(--font-md);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: var(--space-md) var(--space-2xl);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-generate-bracket:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(212, 168, 67, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, var(--color-gold-bright) 0%, #ffe890 100%);
+}
+
+.btn-generate-bracket:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 10px rgba(212, 168, 67, 0.2);
+}
+
+.groups-view__bracket-section {
+  margin-top: var(--space-xl);
+  animation: fadeInUp var(--transition-slow) both;
+}
+

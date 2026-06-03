@@ -1,0 +1,135 @@
+/* ============================================
+   GROUP MATCHES — SCORE INPUTS
+   ============================================ */
+
+.group-matches {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.group-matches__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.group-matches__title {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.group-matches__count {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-emerald);
+  background: rgba(45, 212, 168, 0.1);
+  border: 1px solid rgba(45, 212, 168, 0.2);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.group-matches__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* --- Match Row --- */
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  transition: background var(--transition-fast);
+}
+
+.match-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Team */
+.match-row__team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.match-row__team--home {
+  justify-content: flex-end;
+}
+
+.match-row__team--away {
+  justify-content: flex-start;
+}
+
+.match-row__flag {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.match-row__name {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.03em;
+}
+
+/* Score area */
+.match-row__score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.match-row__input {
+  width: 32px;
+  height: 30px;
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: all var(--transition-fast);
+  caret-color: var(--color-gold);
+}
+
+.match-row__input::placeholder {
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+}
+
+.match-row__input:focus {
+  border-color: rgba(212, 168, 67, 0.5);
+  background: rgba(212, 168, 67, 0.08);
+  box-shadow: 0 0 0 2px rgba(212, 168, 67, 0.15);
+}
+
+.match-row__input:hover:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.match-row__separator {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  user-select: none;
+}

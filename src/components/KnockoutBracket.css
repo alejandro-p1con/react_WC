@@ -1,0 +1,292 @@
+/* ====================================================
+   WORLD CUP 2026 PORRA — KNOCKOUT BRACKET STYLING
+   ==================================================== */
+
+.knockout-bracket {
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+.knockout-bracket__header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.knockout-bracket__title {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-gold-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: var(--space-xs);
+}
+
+.knockout-bracket__subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-base);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Horizontal Scrolling Container for the rounds */
+.knockout-bracket__rounds-container {
+  display: flex;
+  gap: var(--space-xl);
+  overflow-x: auto;
+  padding: var(--space-md) var(--space-xs) var(--space-xl) var(--space-xs);
+  min-height: 1000px;
+  scroll-behavior: smooth;
+}
+
+/* Round Column */
+.ko-round {
+  display: flex;
+  flex-direction: column;
+  width: 290px;
+  flex-shrink: 0;
+}
+
+.ko-round__title {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-gold);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid rgba(212, 168, 67, 0.2);
+}
+
+.ko-round__matches {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex-grow: 1;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+/* Match Card */
+.ko-match-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp var(--transition-base) both;
+}
+
+.ko-match-card--active {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.ko-match-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.ko-match-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ko-match-card__number {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ko-match-card__status-badge {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  background: rgba(45, 212, 168, 0.15);
+  color: var(--color-emerald);
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(45, 212, 168, 0.25);
+  animation: fadeIn var(--transition-fast) both;
+}
+
+.ko-match-card__teams {
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ko-match-card__vs {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  margin: 1px 0;
+  letter-spacing: 0.5px;
+}
+
+/* Team Row inside Match Card */
+.ko-team-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-sm);
+  text-align: left;
+  cursor: default;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.ko-team-row--selectable {
+  cursor: pointer;
+}
+
+.ko-team-row--selectable:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ko-team-row__flag {
+  border-radius: 3px;
+  margin-right: var(--space-sm);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ko-team-row__name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+.ko-team-row__code {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-left: var(--space-sm);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* Placeholder for unresolved slots */
+.ko-team-row__placeholder-icon {
+  margin-right: var(--space-sm);
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.ko-team-row__placeholder-label {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-xs);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+/* Winner and Loser states */
+.ko-team-row--winner {
+  background: rgba(45, 212, 168, 0.08);
+  border-color: rgba(45, 212, 168, 0.25);
+  box-shadow: inset 0 0 10px rgba(45, 212, 168, 0.15);
+}
+
+.ko-team-row--winner .ko-team-row__name {
+  color: var(--color-emerald);
+  font-weight: 700;
+}
+
+.ko-team-row--winner .ko-team-row__code {
+  color: var(--color-emerald);
+}
+
+.ko-team-row--loser {
+  opacity: 0.45;
+}
+
+.ko-team-row--winner:hover {
+  background: rgba(45, 212, 168, 0.12);
+  border-color: rgba(45, 212, 168, 0.4);
+}
+
+.ko-team-row__check {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--color-emerald);
+  margin-left: var(--space-sm);
+  text-shadow: 0 0 8px rgba(45, 212, 168, 0.5);
+  animation: popIn 300ms var(--transition-spring) both;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Extra highlight for the Grand Final match card */
+.ko-round--final_3rd .ko-match-card:first-child {
+  border-color: rgba(212, 168, 67, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(212, 168, 67, 0.03) 100%);
+  box-shadow: 0 8px 32px rgba(212, 168, 67, 0.1);
+}
+
+.ko-round--final_3rd .ko-match-card:first-child:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 12px 40px rgba(212, 168, 67, 0.2);
+}
+
+.ko-round--final_3rd .ko-match-card:first-child .ko-match-card__number {
+  color: var(--color-gold-bright);
+  font-weight: 800;
+  font-size: var(--font-sm);
+  text-shadow: 0 0 10px rgba(212, 168, 67, 0.3);
+}
+
+/* Responsiveness for small screens: show standard horizontal scrolling hints */
+@media (max-width: 768px) {
+  .knockout-bracket {
+    padding: var(--space-md);
+  }
+  
+  .knockout-bracket__rounds-container {
+    gap: var(--space-md);
+    min-height: 700px; /* shorter on mobile */
+  }
+  
+  .ko-round {
+    width: 250px;
+  }
+  
+  .ko-round__title {
+    font-size: var(--font-xs);
+  }
+}
